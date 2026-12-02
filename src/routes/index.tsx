@@ -441,7 +441,7 @@ function Home() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {/* Card 1: Nationwide Coverage */}
           <Reveal delay={0}>
             <div className="h-full rounded-2xl bg-card border border-border p-7 shadow-soft flex flex-col justify-between">
@@ -465,7 +465,37 @@ function Home() {
             </div>
           </Reveal>
 
-          {/* Card 2: Croydon */}
+          {/* Card 2: London */}
+          <Reveal delay={60}>
+            <div className="h-full rounded-2xl bg-card border border-border p-7 shadow-soft card-lift flex flex-col justify-between group">
+              <div>
+                <div className="grid h-12 w-12 place-items-center rounded-xl bg-accent/15 text-navy">
+                  <MapPin className="h-6 w-6 text-primary" />
+                </div>
+                <div className="mt-5 flex items-center justify-between">
+                  <h3 className="text-xl font-semibold text-navy group-hover:text-primary transition-colors">
+                    Removals London
+                  </h3>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                    Local Guide
+                  </span>
+                </div>
+                <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                  ULEZ-compliant house removals, commercial office moves, and storage across Central, South, West, North, and East London.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-border">
+                <Link
+                  to="/removals-london"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all"
+                >
+                  Explore London removals <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Card 3: Croydon */}
           <Reveal delay={80}>
             <div className="h-full rounded-2xl bg-card border border-border p-7 shadow-soft card-lift flex flex-col justify-between group">
               <div>

@@ -43,6 +43,7 @@ export function Footer() {
               { to: "/about", label: "About" },
               { to: "/products", label: "Products" },
               { to: "/quote", label: "Get a Quote" },
+              { to: "/removals-london", label: "Removals London" },
               { to: "/removals-croydon", label: "Removals Croydon" },
               { to: "/removals-mitcham", label: "Removals Mitcham" },
               { to: "/contact", label: "Contact" },

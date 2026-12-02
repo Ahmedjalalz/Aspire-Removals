@@ -225,6 +225,14 @@ export function Navbar() {
                         <ul className="space-y-1">
                           <li>
                             <Link
+                              to="/removals-london"
+                              className="block py-1.5 text-sm font-medium text-navy hover:text-primary"
+                            >
+                              Removals London
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
                               to="/removals-croydon"
                               className="block py-1.5 text-sm font-medium text-navy hover:text-primary"
                             >
@@ -345,6 +353,22 @@ function AreasDropdown() {
         </p>
 
         <ul className="space-y-1">
+          <li>
+            <Link
+              to="/removals-london"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-navy hover:bg-section hover:text-primary transition-colors group/item"
+            >
+              <div>
+                <span className="block text-sm font-semibold text-navy group-hover/item:text-primary">
+                  Removals London
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  All 32 Greater London boroughs
+                </span>
+              </div>
+              <ChevronDown className="h-3.5 w-3.5 -rotate-90 text-muted-foreground group-hover/item:text-primary transition-transform" />
+            </Link>
+          </li>
           <li>
             <Link
               to="/removals-croydon"

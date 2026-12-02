@@ -17,6 +17,7 @@ import { Route as ProductQuoteRouteImport } from './routes/product-quote'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as RemovalsCroydonRouteImport } from './routes/removals-croydon'
+import { Route as RemovalsLondonRouteImport } from './routes/removals-london'
 import { Route as RemovalsMitchamRouteImport } from './routes/removals-mitcham'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -64,6 +65,11 @@ const RemovalsCroydonRoute = RemovalsCroydonRouteImport.update({
   path: '/removals-croydon',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RemovalsLondonRoute = RemovalsLondonRouteImport.update({
+  id: '/removals-london',
+  path: '/removals-london',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemovalsMitchamRoute = RemovalsMitchamRouteImport.update({
   id: '/removals-mitcham',
   path: '/removals-mitcham',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/removals-croydon': typeof RemovalsCroydonRoute
+  '/removals-london': typeof RemovalsLondonRoute
   '/removals-mitcham': typeof RemovalsMitchamRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/removals-croydon': typeof RemovalsCroydonRoute
+  '/removals-london': typeof RemovalsLondonRoute
   '/removals-mitcham': typeof RemovalsMitchamRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/removals-croydon': typeof RemovalsCroydonRoute
+  '/removals-london': typeof RemovalsLondonRoute
   '/removals-mitcham': typeof RemovalsMitchamRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/removals-croydon'
+    | '/removals-london'
     | '/removals-mitcham'
     | '/services'
     | '/sitemap.xml'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/removals-croydon'
+    | '/removals-london'
     | '/removals-mitcham'
     | '/sitemap.xml'
     | '/terms'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/removals-croydon'
+    | '/removals-london'
     | '/removals-mitcham'
     | '/services'
     | '/sitemap.xml'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   QuoteRoute: typeof QuoteRoute
   RemovalsCroydonRoute: typeof RemovalsCroydonRoute
+  RemovalsLondonRoute: typeof RemovalsLondonRoute
   RemovalsMitchamRoute: typeof RemovalsMitchamRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       path: '/removals-croydon'
       fullPath: '/removals-croydon'
       preLoaderRoute: typeof RemovalsCroydonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/removals-london': {
+      id: '/removals-london'
+      path: '/removals-london'
+      fullPath: '/removals-london'
+      preLoaderRoute: typeof RemovalsLondonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/removals-mitcham': {
@@ -334,6 +354,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   QuoteRoute: QuoteRoute,
   RemovalsCroydonRoute: RemovalsCroydonRoute,
+  RemovalsLondonRoute: RemovalsLondonRoute,
   RemovalsMitchamRoute: RemovalsMitchamRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
