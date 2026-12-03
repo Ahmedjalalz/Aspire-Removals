@@ -3,12 +3,12 @@ import { Facebook, Instagram, Linkedin, Twitter, Mail, Phone, MapPin } from "luc
 import { Logo } from "./Logo";
 import { SITE, SERVICES } from "@/lib/site";
 
-const SOCIAL_LINKS = [
-  { name: "Facebook", href: "https://www.facebook.com/aspireremovals", icon: Facebook },
-  { name: "Instagram", href: "https://www.instagram.com/aspireremovals", icon: Instagram },
-  { name: "X (Twitter)", href: "https://twitter.com/aspireremovals", icon: Twitter },
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/aspire-removals", icon: Linkedin },
-];
+const SOCIAL_ICONS = {
+  facebook: Facebook,
+  instagram: Instagram,
+  x: Twitter,
+  linkedin: Linkedin,
+} as const;
 
 export function Footer() {
   return (
@@ -20,18 +20,21 @@ export function Footer() {
             Premium residential and commercial removals across the UK. Trust us to take you home.
           </p>
           <div className="mt-6 flex gap-3">
-            {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit Aspire Removals on ${name}`}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/5 hover:bg-accent transition-colors"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
+            {SITE.socials.map(({ id, name, href }) => {
+              const Icon = SOCIAL_ICONS[id];
+              return (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit Aspire Removals on ${name}`}
+                  className="grid h-10 w-10 place-items-center rounded-full bg-white/5 hover:bg-accent transition-colors"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
           </div>
         </div>
 

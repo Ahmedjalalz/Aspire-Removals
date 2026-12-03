@@ -198,12 +198,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   closes: "17:00",
                 },
               ],
-              sameAs: [
-                "https://www.facebook.com/aspireremovals",
-                "https://www.instagram.com/aspireremovals",
-                "https://twitter.com/aspireremovals",
-                "https://www.linkedin.com/company/aspire-removals",
-              ],
+              sameAs: SITE.socials.map((s) => s.href),
             },
             {
               "@type": "WebSite",

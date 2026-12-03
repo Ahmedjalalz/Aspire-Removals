@@ -24,6 +24,28 @@ export const SITE = {
     { d: "Saturday", h: "08:00 – 17:00" },
     { d: "Sunday", h: "By appointment" },
   ],
+  socials: [
+    {
+      id: "facebook",
+      name: "Facebook",
+      href: "https://web.facebook.com/profile.php?id=61592430996723",
+    },
+    {
+      id: "instagram",
+      name: "Instagram",
+      href: "https://www.instagram.com/aspireremovalsandtransport/",
+    },
+    {
+      id: "x",
+      name: "X (Twitter)",
+      href: "https://x.com/aspire_rnt",
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/aspire-removals-and-trasnport",
+    },
+  ] as const,
 };
 
 export interface Service {
